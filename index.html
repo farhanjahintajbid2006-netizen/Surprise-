@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#be123c">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="আমাদের সারপ্রাইজ">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="icon" href="icon-192.png">
+    <title>শুভ ২য় বিবাহ বার্ষিকী আমার বউ ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <!-- Bengali Google Fonts with fast fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at top left, #ffe4e6 0%, #fff1f2 48%, #fef3c7 100%);
+            min-height: 100vh;
+            color: #4c0519;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-galada {
+            font-family: 'Galada', 'Hind Siliguri', cursive;
+        }
+
+        /* Non-blocking Floating Hearts Layer */
+        #floatingHeartsLayer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none !important;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .bg-heart {
+            position: fixed;
+            bottom: -10%;
+            pointer-events: none !important;
+            user-select: none;
+            animation: floatHeartUp linear forwards;
+            opacity: 0.55;
+        }
+        @keyframes floatHeartUp {
+            0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.6; }
+            85% { opacity: 0.45; }
+            100% { transform: translateY(-115vh) scale(1.25) rotate(20deg); opacity: 0; }
+        }
+
+        /* Confetti Celebration Particles */
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none !important;
+            z-index: 1000010;
+            animation: confettiFall 2.4s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translate(var(--dx), var(--dy)) rotate(720deg) scale(0.4); opacity: 0; }
+        }
+
+        /* Romantic Frosted Card */
+        .romantic-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255, 255, 255, 0.96);
+            box-shadow: 0 20px 44px rgba(190, 18, 60, 0.13), 0 4px 12px rgba(217, 119, 6, 0.08);
+        }
+
+        /* Vintage Love Letter Paper */
+        .vintage-paper {
+            background: linear-gradient(to bottom, #fffdf9 0%, #fffbeb 100%);
+            background-image: repeating-linear-gradient(transparent, transparent 31px, rgba(225, 29, 72, 0.08) 32px);
+            border: 2px solid #fcd34d;
+            box-shadow: inset 0 0 24px rgba(251, 191, 36, 0.14), 0 8px 20px rgba(136, 19, 55, 0.07);
+            line-height: 32px;
+        }
+
+        /* Polaroid Frame with 100% Uncropped Image Display */
+        .polaroid-frame {
+            background: #ffffff;
+            padding: 10px 10px 16px 10px;
+            border-radius: 18px;
+            border: 1.5px solid #fecdd3;
+            box-shadow: 0 12px 28px rgba(190, 18, 60, 0.14);
+        }
+        .uncropped-photo-stage {
+            width: 100%;
+            min-height: 220px;
+            max-height: 460px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #27131a;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .uncropped-photo-backdrop {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            filter: blur(18px) brightness(0.85);
+            transform: scale(1.15);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .uncropped-photo-main {
+            width: 100%;
+            height: auto;
+            max-height: 460px;
+            object-fit: contain;
+            position: relative;
+            z-index: 2;
+            display: block;
+        }
+
+        /* Animations */
+        .screen-enter {
+            animation: screenFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes screenFadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); }
+            20% { transform: scale(1.12); }
+            40% { transform: scale(1); }
+            60% { transform: scale(1.08); }
+        }
+        .animate-heart-beat {
+            animation: pulseHeart 2.1s infinite ease-in-out;
+        }
+
+        /* High Priority Interactive Layering */
+        #topActionBar {
+            position: fixed;
+            top: 14px;
+            right: 14px;
+            z-index: 999999;
+            pointer-events: auto !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        #settingsModal {
+            z-index: 1000000;
+            pointer-events: auto !important;
+        }
+        #shareFallbackModal {
+            z-index: 1000002;
+            pointer-events: auto !important;
+        }
+        #photoLightbox {
+            z-index: 1000008;
+            pointer-events: auto !important;
+        }
+        button, input, textarea, label, a {
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <!-- Floating Hearts Layer -->
+    <div id="floatingHeartsLayer" aria-hidden="true"></div>
+
+    <!-- Top-Right Action Bar (Share + Settings) -->
+    <div id="topActionBar">
+        <button id="topShareBtn" type="button" onclick="shareSurprise()"
+            class="px-3.5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-xl border-2 border-emerald-200 flex items-center gap-1.5 transition-all cursor-pointer">
+            <span>📤 শেয়ার করুন</span>
+        </button>
+        <button id="openSettingsBtn" type="button" onclick="openSettings()"
+            class="px-3.5 py-2.5 rounded-full bg-rose-700 hover:bg-rose-800 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-xl border-2 border-amber-200 flex items-center gap-1.5 transition-all cursor-pointer">
+            <span>⚙️ কাস্টমাইজ ও সেভ</span>
+        </button>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastNotification" style="z-index: 1000005;"
+        class="fixed top-16 left-1/2 -translate-x-1/2 hidden pointer-events-none w-max max-w-[92vw]">
+        <div id="toastText"
+            class="bg-rose-900 text-white px-5 py-2.5 rounded-full shadow-2xl text-xs sm:text-sm font-semibold border border-amber-300 text-center">
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="relative z-10 w-full max-w-lg mx-auto my-auto pt-12 sm:pt-8">
+
+        <!-- SCREEN 1: WELCOME CARD -->
+        <section id="welcomeScreen" class="romantic-card rounded-3xl p-7 sm:p-10 text-center screen-enter">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-tr from-rose-600 to-pink-500 text-white shadow-lg shadow-rose-300/70 mb-5 animate-heart-beat">
+                <span class="text-4xl">❤️</span>
+            </div>
+
+            <div class="mb-3">
+                <span id="displayHeroBadge"
+                    class="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold tracking-wide border border-amber-300 shadow-sm">
+                    ✨ আমাদের ভালোবাসার ২.৫ বছর ✨
+                </span>
+            </div>
+
+            <h1 id="displayHeroTitle" class="font-galada text-3xl sm:text-4xl text-rose-700 leading-snug mb-3">
+                শুভ ২য় বিবাহ বার্ষিকী আমার বউ ❤️
+            </h1>
+
+            <p class="text-rose-950/80 text-base sm:text-lg leading-relaxed mb-8 font-medium">
+                তোমার জন্য হৃদয়ের গভীর থেকে সাজানো একটি ছোট্ট সারপ্রাইজ অপেক্ষা করছে... 💕
+            </p>
+
+            <button id="startSurpriseBtn" type="button" onclick="startQuizFlow()"
+                class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-rose-600 via-pink-600 to-rose-600 text-white font-bold text-lg shadow-xl shadow-rose-400/50 hover:shadow-rose-500/70 transform hover:-translate-y-0.5 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2 mx-auto cursor-pointer">
+                <span>সারপ্রাইজ শুরু করুন 🎁</span>
+            </button>
+        </section>
+
+        <!-- SCREEN 2: QUIZ (QUESTION 1 & QUESTION 2) -->
+        <section id="quizScreen" class="romantic-card rounded-3xl p-6 sm:p-8 hidden">
+            <div class="flex items-center justify-between text-xs font-bold text-rose-700 mb-2">
+                <span id="quizProgressLabel">প্রশ্ন ১ / ৩</span>
+                <span>ভালোবাসার পরীক্ষা 💕</span>
+            </div>
+            <div class="w-full h-2.5 bg-rose-100 rounded-full overflow-hidden mb-6">
+                <div id="quizProgressFill" class="h-full bg-gradient-to-r from-rose-600 to-amber-500 rounded-full transition-all duration-500" style="width: 33.33%;"></div>
+            </div>
+
+            <div class="min-h-[68px] flex items-center justify-center text-center mb-6">
+                <h2 id="quizQuestionHeading" class="text-xl sm:text-2xl font-bold text-rose-950 leading-relaxed"></h2>
+            </div>
+
+            <div id="quizOptionsList" class="space-y-3"></div>
+
+            <div id="quizFeedbackBox" class="mt-4 p-3 rounded-2xl bg-amber-50 border border-amber-300 text-center text-amber-950 font-semibold text-sm hidden"></div>
+        </section>
+
+        <!-- SCREEN 3: QUESTION 3 WITH RUNAWAY "না" BUTTON -->
+        <section id="runawayScreen" class="romantic-card rounded-3xl p-7 sm:p-10 text-center hidden relative overflow-hidden">
+            <div class="flex items-center justify-between text-xs font-bold text-rose-700 mb-2">
+                <span>প্রশ্ন ৩ / ৩</span>
+                <span>শেষ ধাপ 💍</span>
+            </div>
+            <div class="w-full h-2.5 bg-rose-100 rounded-full overflow-hidden mb-6">
+                <div class="h-full bg-gradient-to-r from-rose-600 to-amber-500 rounded-full" style="width: 100%;"></div>
+            </div>
+
+            <div class="text-5xl mb-4 animate-bounce">🥺💍</div>
+
+            <h2 id="displayQ3Text" class="text-2xl sm:text-3xl font-bold text-rose-950 leading-snug mb-6">
+                তুমি কি আমাকে আগের চেয়েও অনেক বেশি ভালোবাসো? ❤️
+            </h2>
+
+            <p id="runawayHintBanner" class="text-xs sm:text-sm font-bold text-rose-600 min-h-[24px] mb-3"></p>
+
+            <div id="runawayArena" class="relative w-full h-44 sm:h-48 rounded-2xl bg-rose-50/70 border border-rose-200/80 flex items-center justify-center gap-4 p-4 overflow-hidden">
+                <button id="yesBtn" type="button" onclick="unlockSurpriseVault()"
+                    class="z-20 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-rose-600 to-pink-600 text-white font-bold text-base sm:text-lg shadow-lg shadow-rose-400/50 hover:shadow-rose-500/70 transition-transform duration-200 cursor-pointer">
+                    হ্যাঁ, অনেক বেশি! 😍💖
+                </button>
+
+                <button id="noBtn" type="button"
+                    class="z-30 px-6 py-3 rounded-2xl bg-white text-rose-700 border-2 border-rose-300 font-bold text-sm sm:text-base shadow-md transition-all duration-200 ease-out select-none cursor-pointer">
+                    না 😜
+                </button>
+            </div>
+        </section>
+
+        <!-- SCREEN 4: SURPRISE REVEAL (LOVE LETTER + PHOTO GALLERY) -->
+        <section id="vaultScreen" class="hidden screen-enter space-y-5 pb-10">
+            <div class="romantic-card rounded-3xl p-6 sm:p-8 text-center">
+                <div class="inline-block px-4 py-1 rounded-full bg-gradient-to-r from-amber-200 to-rose-200 text-rose-950 text-xs font-bold mb-2">
+                    🎉 সারপ্রাইজ আনলক হয়েছে 🎉
+                </div>
+                <h1 id="vaultHeroTitle" class="font-galada text-3xl sm:text-4xl text-rose-700 mb-2">
+                    শুভ ২য় বিবাহ বার্ষিকী আমার বউ ❤️
+                </h1>
+                <p id="vaultSubBadge" class="text-rose-800 text-xs sm:text-sm font-bold">
+                    ✨ আমাদের ভালোবাসার ২.৫ বছর ✨
+                </p>
+            </div>
+
+            <!-- Polaroid Photo Gallery Card (100% Uncropped) -->
+            <div id="vaultPhotoGalleryCard" class="romantic-card rounded-3xl p-5 sm:p-7 screen-enter hidden">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg sm:text-xl font-bold text-rose-800 flex items-center gap-2">
+                        <span>📸 আমাদের প্রিয় স্মৃতিগুলো</span>
+                    </h2>
+                    <span id="galleryCounterBadge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold border border-rose-200">
+                        ১ / ১
+                    </span>
+                </div>
+
+                <div id="galleryTouchArea" class="polaroid-frame relative select-none">
+                    <div class="uncropped-photo-stage" onclick="openPhotoLightbox()">
+                        <div id="galleryActiveBackdrop" class="uncropped-photo-backdrop"></div>
+                        <img id="galleryActiveImage" src="" alt="আমাদের স্মৃতি" class="uncropped-photo-main">
+                        <span style="z-index: 3;" class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/65 text-white text-[11px] font-semibold backdrop-blur-sm border border-white/25">
+                            🔍 পুরো ছবি বড় করে দেখুন
+                        </span>
+                    </div>
+
+                    <p id="galleryActiveCaption" class="mt-3 text-center font-bold text-rose-950 text-sm sm:text-base min-h-[24px] px-2">
+                        আমাদের প্রিয় মুহূর্ত 💕
+                    </p>
+
+                    <div id="galleryNavControls" class="mt-3 flex items-center justify-between gap-2 px-1">
+                        <button type="button" onclick="prevGalleryPhoto()"
+                            class="px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-800 font-bold text-xs sm:text-sm transition-all cursor-pointer">
+                            ⬅️ আগের ছবি
+                        </button>
+                        <div id="galleryDotsContainer" class="flex items-center justify-center gap-1.5 flex-wrap"></div>
+                        <button type="button" onclick="nextGalleryPhoto()"
+                            class="px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-800 font-bold text-xs sm:text-sm transition-all cursor-pointer">
+                            পরের ছবি ➡️
+                        </button>
+                    </div>
+                </div>
+
+                <div id="galleryThumbnailStrip" class="mt-3 flex items-center gap-2 overflow-x-auto pb-1"></div>
+            </div>
+
+            <!-- Romantic Love Letter Card -->
+            <div class="romantic-card rounded-3xl p-5 sm:p-7 screen-enter">
+                <div class="vintage-paper rounded-2xl p-6 sm:p-8">
+                    <div class="flex justify-between items-center border-b border-amber-300/80 pb-3 mb-4">
+                        <span id="displayLetterHeading" class="text-base sm:text-lg font-bold text-rose-800">💌 তোমার জন্য আমার মনের কথা ❤️</span>
+                        <span class="text-xl">🌹</span>
+                    </div>
+                    <div id="displayLetterBody" class="text-rose-950 text-sm sm:text-base font-medium" style="white-space: pre-line; word-break: break-word;"></div>
+                </div>
+            </div>
+
+            <div class="text-center pt-1 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button type="button" onclick="shareSurprise()"
+                    class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-400/40 transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2">
+                    <span>💌 সারপ্রাইজটি শেয়ার করুন</span>
+                </button>
+                <button type="button" onclick="burstHeartConfetti()"
+                    class="w-full sm:w-auto px-6 py-3 rounded-full bg-white/95 hover:bg-white text-rose-700 font-bold text-sm shadow-md border border-rose-200 transition-all active:scale-95 cursor-pointer">
+                    🎊 আবার ভালোবাসা ছড়িয়ে দাও 🎊
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SETTINGS & CUSTOMIZATION MODAL -->
+    <div id="settingsModal" class="fixed inset-0 bg-rose-950/65 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-white rounded-3xl w-full max-w-xl shadow-2xl border-2 border-rose-200 flex flex-col overflow-hidden" style="max-height: 90vh;">
+
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-5 py-4 bg-rose-50 border-b border-rose-200 shrink-0">
+                <div>
+                    <h3 class="font-bold text-base sm:text-lg text-rose-950">⚙️ কাস্টমাইজ ও ফোনের স্টোরেজে সেভ করুন</h3>
+                    <p class="text-[11px] text-rose-700 font-medium">আপনার লেখা একবিন্দুও না কেটে পাশে প্রাসঙ্গিক ইমোজি যুক্ত হয় ✨</p>
+                </div>
+                <button type="button" onclick="closeSettingsModal()" aria-label="বন্ধ করুন"
+                    class="w-9 h-9 rounded-full bg-white hover:bg-rose-200 text-rose-700 font-bold text-lg flex items-center justify-center border border-rose-200 cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Scrollable Modal Body -->
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-5 text-sm">
+
+                <!-- 1-Click Smart Emoji Helper -->
+                <div class="p-3.5 rounded-2xl bg-gradient-to-r from-rose-100 to-amber-100 border border-rose-300 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+                    <span class="text-xs font-bold text-rose-950 text-center sm:text-left">
+                        আপনার লেখা অপশনগুলোর পাশে স্বয়ংক্রিয়ভাবে ইমোজি বসাতে চান?
+                    </span>
+                    <button type="button" onclick="applySmartEmojisToInputs()"
+                        class="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 active:scale-95 text-white font-bold text-xs shadow shrink-0 cursor-pointer">
+                        ✨ লেখা না কেটে ইমোজি বসান
+                    </button>
+                </div>
+
+                <!-- Export current text so it can be pasted to Claude -->
+                <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-300 space-y-2">
+                    <p class="text-xs font-bold text-emerald-900">আপনার লেখা সব তথ্য Claude-কে পাঠাতে নিচের বোতাম চাপুন, তারপর কপি করে চ্যাটে পেস্ট করুন। (ছবি কপি হয় না, সেগুলো আলাদা আপলোড করতে হবে)</p>
+                    <button type="button" onclick="showExportData()"
+                        class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white font-bold text-xs shadow cursor-pointer">
+                        📋 আমার লেখাগুলো কপি করুন
+                    </button>
+                    <textarea id="exportBox" readonly rows="8" class="hidden w-full px-3 py-2 rounded-xl bg-white border border-emerald-300 text-xs text-rose-950"></textarea>
+                </div>
+
+                <!-- Section 1: Title & Badge -->
+                <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-3">
+                    <h4 class="font-bold text-base text-rose-800 border-b border-rose-200 pb-1.5">১. শিরোনাম ও ব্যাজ</h4>
+                    <div>
+                        <label for="editHeroBadge" class="block font-bold text-rose-950 mb-1">বিশেষ ব্যাজ:</label>
+                        <input id="editHeroBadge" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white border border-rose-300 text-rose-950 font-medium">
+                    </div>
+                    <div>
+                        <label for="editHeroTitle" class="block font-bold text-rose-950 mb-1">মূল শিরোনাম:</label>
+                        <input id="editHeroTitle" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white border border-rose-300 text-rose-950 font-semibold">
+                    </div>
+                </div>
+
+                <!-- Section 2: Question 1 -->
+                <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-3">
+                    <h4 class="font-bold text-base text-rose-800 border-b border-rose-200 pb-1.5">২. ১ম প্রশ্ন (প্রথম দেখা হওয়ার তারিখ)</h4>
+                    <div>
+                        <label for="editQ1Text" class="block font-bold text-rose-950 mb-1">প্রশ্ন ১:</label>
+                        <input id="editQ1Text" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white border border-rose-300 text-rose-950 font-semibold">
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-xs font-semibold text-rose-700">অপশনগুলো লিখুন ও ডানপাশে "সঠিক" উত্তর বাছাই করুন:</p>
+                        <div class="flex items-center gap-2">
+                            <input id="editQ1Opt0" type="text" class="flex-1 px-3 py-2 rounded-xl bg-white border border-rose-300 text-rose-950 font-medium">
+                            <label class="flex items-center gap-1 px-3 py-2 rounded-xl bg-white border border-rose-300 text-xs font-bold text-rose-900 cursor-pointer shrink-0">
+                                <input type="radio" name="q1Correct" value="0" class="accent-rose-600"> <span>সঠিক</span>
+                            </label>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input id="editQ1Opt1" type="text" class="flex-1 px-3 py-2 rounded-xl bg-white border border-rose-300 text-rose-950 font-medium">
+                            <label class="flex items-center gap-1 px-3 py-2 rounded-xl bg-white border border-rose-300 text-xs font-bold text-rose-900 cursor-pointer shrink-0">
+                                <input type="radio" name="q1Correct" value="1" class="accent-rose-600"> <span>সঠিক</span>
+                            </label>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input id="editQ1Opt2" type="text" class="flex-1 px-3 py-2 rounded-xl bg-white border border-rose-300 text-rose-950 font-medium">
+                            <label class="flex items-center gap-1 px-3 py-2 rounded-xl bg-white border border-rose-300 text-xs font-bold text-rose-900 cursor-pointer shrink-0">
+                                <input type="radio" name="q1Correct" value="2" class="accent-rose-600"> <span>সঠিক</span>
+                            </label>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input id="editQ1Opt3" type="text" class="flex-1 px-3 py-2 rounded-xl bg-white border border-rose-300 text-rose-950 font-medium">
+                            <label class="flex items-center gap-1 px-3 py-2 rounded-xl bg-white border border-rose-300 text-xs font-bold text-rose-900 cursor-pointer shrink-0">
+                                <input type="radio" name="q1Correct" value="3" class="accent-rose-600"> <span>সঠিক</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Question 2 -->
+                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
+                    <h4 class="font-bold text-base text-amber-900 border-b border-amber-200 pb-1.5">৩. ২য় প্রশ্ন (প্রথম কোথায় দেখা হয়েছিল)</h4>
+                    <div>
+                        <label for="editQ2Text" class="block font-bold text-rose-950 mb-1">প্রশ্ন ২:</label>
+                        <input id="editQ2Text" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white border border-amber-300 text-rose-950 font-semibold">
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-xs font-semibold text-amber-800">অপশনগুলো লিখুন ও ডানপাশে "সঠিক" উত্তর বাছাই করুন:</p>
+                        <div class="flex items-center gap-2">
+                            <input id="editQ2Opt0" type="text" class="flex-1 px-3 py-2 rounded-xl bg-white border border-amber-300 text-rose-950 font-medium">
+                            <label class="flex items-center gap-1 px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-bold text-rose-900 cursor-pointer shrink-0">
+                                <input type="radio" name="q2Correct" value="0" class="accent-rose-600"> <span>সঠিক</span>
+                            </label>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input id="editQ2Opt1" type="text" class="flex-1 px-3 py-2 rounded-xl bg-white border border-amber-300 text-rose-950 font-medium">
+                            <label class="flex items-center gap-1 px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-bold text-rose-900 cursor-pointer shrink-0">
+                                <input type="radio" name="q2Correct" value="1" class="accent-rose-600"> <span>সঠিক</span>
+                            </label>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input id="editQ2Opt2" type="text" class="flex-1 px-3 py-2 rounded-xl bg-white border border-amber-300 text-rose-950 font-medium">
+                            <label class="flex items-center gap-1 px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-bold text-rose-900 cursor-pointer shrink-0">
+                                <input type="radio" name="q2Correct" value="2" class="accent-rose-600"> <span>সঠিক</span>
+                            </label>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input id="editQ2Opt3" type="text" class="flex-1 px-3 py-2 rounded-xl bg-white border border-amber-300 text-rose-950 font-medium">
+                            <label class="flex items-center gap-1 px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-bold text-rose-900 cursor-pointer shrink-0">
+                                <input type="radio" name="q2Correct" value="3" class="accent-rose-600"> <span>সঠিক</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Question 3 -->
+                <div class="p-4 rounded-2xl bg-pink-50/70 border border-pink-200 space-y-3">
+                    <h4 class="font-bold text-base text-rose-800 border-b border-pink-200 pb-1.5">৪. ৩য় প্রশ্ন (ভালোবাসার প্রশ্ন ও দৌড়ে পালানো "না" বাটন)</h4>
+                    <div>
+                        <label for="editQ3Text" class="block font-bold text-rose-950 mb-1">প্রশ্ন ৩:</label>
+                        <input id="editQ3Text" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white border border-pink-300 text-rose-950 font-semibold">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="editYesText" class="block font-bold text-rose-950 mb-1">"হ্যাঁ" বাটন:</label>
+                            <input id="editYesText" type="text" class="w-full px-3 py-2 rounded-xl bg-white border border-pink-300 text-rose-950 font-medium">
+                        </div>
+                        <div>
+                            <label for="editNoText" class="block font-bold text-rose-950 mb-1">"না" বাটন:</label>
+                            <input id="editNoText" type="text" class="w-full px-3 py-2 rounded-xl bg-white border border-pink-300 text-rose-950 font-medium">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="editNoMessages" class="block font-bold text-rose-950 mb-1">মজার টিজিং মেসেজসমূহ (কমা দিয়ে আলাদা করুন):</label>
+                        <input id="editNoMessages" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white border border-pink-300 text-rose-950 font-medium">
+                    </div>
+                </div>
+
+                <!-- Section 5: Love Letter -->
+                <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rose-200 pb-1.5">
+                        <h4 class="font-bold text-base text-rose-800">৫. প্রেমপত্র</h4>
+                        <button type="button" onclick="applyNewHeartfeltLetter()"
+                            class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold text-xs shadow-sm cursor-pointer">
+                            নতুন চিঠিটি বসান 💌
+                        </button>
+                    </div>
+                    <div>
+                        <label for="editLetterHeading" class="block font-bold text-rose-950 mb-1">প্রেমপত্রের শিরোনাম:</label>
+                        <input id="editLetterHeading" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white border border-rose-300 text-rose-950 font-semibold">
+                    </div>
+                    <div>
+                        <label for="editLetterBody" class="block font-bold text-rose-950 mb-1">প্রেমপত্রের মূল লেখা:</label>
+                        <textarea id="editLetterBody" rows="6" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-rose-300 text-rose-950 font-medium"></textarea>
+                    </div>
+                </div>
+
+                <!-- Section 6: Couple Photo Manager -->
+                <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-300 space-y-3">
+                    <div class="flex items-center justify-between border-b border-amber-200 pb-1.5">
+                        <h4 class="font-bold text-base text-rose-800">৬. 📸 আমাদের প্রিয় ছবি যুক্ত করুন</h4>
+                        <span id="settingsPhotoCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">০টি ছবি</span>
+                    </div>
+                    <p class="text-xs text-rose-900/80 font-medium">
+                        গ্যালারি থেকে ছবি বাছাই করুন—ছবিগুলো কাটাকাটি ছাড়াই পুরোটা দেখাবে ও ফোনের স্টোরেজে সেভ থাকবে 💕
+                    </p>
+
+                    <label for="photoUploadInput"
+                        class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 active:scale-98 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer transition-all">
+                        <span>গ্যালারি থেকে ছবি বাছাই করুন 🖼️</span>
+                    </label>
+                    <input id="photoUploadInput" type="file" accept="image/*" multiple class="hidden" onchange="handlePhotoFilesSelected(event)">
+
+                    <div id="photoProcessingStatus" class="hidden text-center text-xs font-bold text-rose-700 py-1.5 bg-white/80 rounded-xl border border-rose-200">
+                        ⏳ ছবি অপ্টিমাইজ ও যুক্ত করা হচ্ছে...
+                    </div>
+
+                    <div id="settingsPhotoList" class="space-y-3 max-h-72 overflow-y-auto pr-1"></div>
+                </div>
+
+            </div>
+
+            <!-- Modal Footer Buttons -->
+            <div class="p-4 bg-rose-50 border-t border-rose-200 shrink-0 space-y-2">
+                <button type="button" onclick="saveAllCustomization()"
+                    class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-98 text-white font-bold text-sm sm:text-base shadow-lg transition-all cursor-pointer">
+                    ফোনের স্টোরেজে সেভ করুন 💾
+                </button>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="downloadCustomizedHtml()"
+                        class="w-full py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 active:scale-98 text-white font-bold text-xs sm:text-sm shadow transition-all cursor-pointer">
+                        ফাইল ডাউনলোড 📥
+                    </button>
+                    <button type="button" onclick="shareSurprise()"
+                        class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-bold text-xs sm:text-sm shadow transition-all cursor-pointer">
+                        সরাসরি শেয়ার 📤
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SHARE FALLBACK & WHATSAPP HELPER MODAL -->
+    <div id="shareFallbackModal" class="fixed inset-0 bg-rose-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4" onclick="closeShareFallbackModal(event)">
+        <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl border-2 border-emerald-200 overflow-hidden" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-5 py-4 bg-emerald-50 border-b border-emerald-200">
+                <h3 class="font-bold text-base sm:text-lg text-emerald-950 flex items-center gap-2">
+                    <span>📤 সারপ্রাইজটি শেয়ার করুন</span>
+                </h3>
+                <button type="button" onclick="closeShareFallbackModal()" aria-label="বন্ধ করুন"
+                    class="w-9 h-9 rounded-full bg-white hover:bg-emerald-100 text-emerald-800 font-bold text-lg flex items-center justify-center border border-emerald-200 cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <div class="p-5 space-y-4 text-sm text-rose-950">
+                <div class="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-1.5">
+                    <p class="font-bold text-emerald-900">✅ অফলাইন সারপ্রাইজ ফাইল তৈরি ও ডাউনলোড হয়েছে!</p>
+                    <p class="text-xs text-emerald-800 leading-relaxed">
+                        ফাইলের নাম: <span class="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-emerald-200">anniversary_surprise_for_you.html</span><br>
+                        এতে আপনার সব প্রশ্ন, অপশন, প্রেমপত্র ও ছবি ভেতরেই সেভ করা আছে।
+                    </p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 space-y-1.5 text-xs">
+                    <p class="font-bold text-amber-950">📱 কীভাবে পাঠাবেন:</p>
+                    <p class="text-amber-900 leading-relaxed">
+                        ১. নিচের <strong>"💬 WhatsApp-এ খুলুন"</strong> বাটনে চাপুন অথবা আপনার প্রিয়জনের চ্যাটে যান।<br>
+                        ২. চ্যাটের <strong>📎 (Attach / Document)</strong> অপশন থেকে ফোনের <strong>Downloads</strong> ফোল্ডারে থাকা <strong>anniversary_surprise_for_you.html</strong> ফাইলটি পাঠিয়ে দিন!
+                    </p>
+                </div>
+
+                <div class="space-y-2.5 pt-1">
+                    <button type="button" onclick="copyShareInvitationText()"
+                        class="w-full py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-98 text-white font-bold text-sm shadow flex items-center justify-center gap-2 transition-all cursor-pointer">
+                        <span>📋 মেসেজসহ কপি করুন</span>
+                    </button>
+
+                    <button type="button" onclick="openWhatsAppHelper()"
+                        class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-bold text-sm shadow flex items-center justify-center gap-2 transition-all cursor-pointer">
+                        <span>💬 WhatsApp-এ খুলুন</span>
+                    </button>
+
+                    <button type="button" onclick="triggerStandaloneDownload('anniversary_surprise_for_you.html')"
+                        class="w-full py-2.5 px-4 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+                        <span>📥 ফাইলটি আবার ডাউনলোড করুন</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FULLSCREEN UNCROPPED PHOTO LIGHTBOX -->
+    <div id="photoLightbox" class="fixed inset-0 bg-black/92 backdrop-blur-md hidden flex flex-col items-center justify-center p-3 sm:p-5" onclick="closePhotoLightbox(event)">
+        <button type="button" onclick="closePhotoLightbox()" aria-label="ছবি বন্ধ করুন"
+            class="fixed top-4 right-4 z-50 w-11 h-11 rounded-full bg-white/20 hover:bg-white/35 text-white font-bold text-xl flex items-center justify-center border border-white/40 cursor-pointer">
+            ✕
+        </button>
+        <div class="max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+            <img id="lightboxImage" src="" alt="আমাদের প্রিয় ছবি" style="max-width: 96vw; max-height: 82vh; object-fit: contain;" class="w-auto h-auto rounded-2xl shadow-2xl border-2 border-white/80">
+            <p id="lightboxCaption" class="mt-3 text-white font-bold text-base sm:text-lg text-center px-4"></p>
+            <div class="mt-3 flex items-center gap-4">
+                <button type="button" onclick="prevGalleryPhoto(true)"
+                    class="px-5 py-2.5 rounded-full bg-white/20 hover:bg-white/30 text-white font-bold text-sm border border-white/30 cursor-pointer">
+                    ⬅️ আগেরটি
+                </button>
+                <button type="button" onclick="nextGalleryPhoto(true)"
+                    class="px-5 py-2.5 rounded-full bg-white/20 hover:bg-white/30 text-white font-bold text-sm border border-white/30 cursor-pointer">
+                    পরেরটি ➡️
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. EMBEDDED SNAPSHOT & SAFE DEFAULTS (NEVER OVERWRITES USER DATA)
+           ===================================================================== */
+        window.__EMBEDDED_DATA__ = {"q1": {"question": "আমাদের প্রথম কবে দেখা হয়েছিল?", "options": ["১৫ই ফেব্রুয়ারি, ২০২৪ 🗓️", "১০ই মে, ২০২৪", "৭ই জুলাই, ২০২৪ 🌧️", "১২ অক্টোবর, ২০২৩"], "correctIndex": 0}, "q2": {"question": "আমাদের একসাথে করা কোন মূহুর্ত তোমার সবচেয়ে বেশি পছন্দ ?", "options": ["প্রথমবার মডেল মসজিদের সামনে দেখা করা🥺", "একসাথে বাহিরে ঘুরা", "একসাথে রাত কাটানো 🤭", "সবকিছুই🥰"], "correctIndex": 3, "acceptAny": true}, "letterBody": "শুভ বিবাহবার্ষিকী প্রিয়কাঠগোলাপ❤️🌸\n\nভাবলেই অবাক লাগে সময়গুলো কীভাবে চোখের সামনে দিয়ে চলে গেল🥺! একসাথে চলতে চলতে কবে যে তুমি আমার প্রতিদিনের অভ্যাস আর সবচেয়ে জরুরি মানুষ হয়ে গেলে খেয়ালই করিনি🥺💘\n\nজান ইদানীং হয়তো পড়ার চাপে কমসময় দেওয়া হয় কিংবা না বুঝেই ছোটখাটো ভুল হয়ে যায় এগুলো ভুলে যেতে হয় মনে নিতে হয় 🥺👉👈আল্লাহ আমার জানটাকে সুস্থ করে দেন,মেডিকেলে যেন টিকে যায় আমার জানটাহ🥺 ইনশাআল্লাহ আগামী বিবাহ বার্ষিকীতে আমরা ভালো অবস্থানে থেকে পালন করতে পারব💌\n\nসামনের দিনগুলোতেও চাই আমাদের মাঝে এমনই ভালোবাসা বিশ্বাস আর ভরপুর দুষ্টুমি থাকুক। জানো আমাদের সম্পর্কে এ পর্যন্ত আমার কাছে সবচেয়ে প্রিয় মূহুর্ত হচ্ছে যখন আমরা একসাথে রাত কাটাইলাম। তোমারে খাওয়ায়া দেওয়া,একসাথে বসে গেম খেলা,গল্প করা, একটুখানি পড়াশোনা করা🤭 তোমার সৌন্দর্য এত কাছে থেকে দেখা🥺 তোমার হাতে ঘুমানো একসাথে শোয়া আর আমাদের দুষ্টু কাজকরা🤭 সব স্বপ্ন একসাথে হয়ে গেল ভবিষ্যতে এগুলো রেগুলার কবে থেকে করব? 😭জানন অনেক অনেক ধন্যবাদ আমাকে এত ট্রাস্ট করে নিজে থেকে এত রিস্ক নিয়ে রাতটা থাকার জন্য🥺 আমরা একসাথে একটানা সতেরো ঘন্টা ছিলাম!!\n\nশুভ বিবাহবার্ষিকী জানন💕 অনেক বেশি ভালোবাসি তোমাকে আমার জানটুস\n\nইতি,\nতোমারই মানুষ ✨"};
+        const EMBEDDED_CUSTOM_DATA = window.__EMBEDDED_DATA__;
+
+        const STORAGE_KEYS = [
+            "anniversary_surprise_v2_data",
+            "anniversary_surprise_custom_data",
+            "anniversary_quiz_data"
+        ];
+        const IDB_NAME = "AnniversarySurpriseDB";
+        const IDB_STORE = "settingsStore";
+        const IDB_KEY = "userCustomConfig";
+
+        const LEGACY_DEFAULT_LETTER = "প্রিয়তমা বউ,\n\nআমাদের ভালোবাসা ও একসাথে পথচলার ২.৫ বছর পূর্ণ হলো, আর আজ আমাদের শুভ ২য় বিবাহ বার্ষিকী! 💍\n\nপ্রতিটি দিন তোমার হাসি, ভালোবাসা আর পাশে থাকার অনুভূতি আমার জীবনকে স্বর্গীয় করে তুলেছে। তুমি শুধু আমার জীবনসঙ্গী নও, তুমি আমার সবচেয়ে ভালো বন্ধু এবং আমার পুরো পৃথিবী। ❤️\n\nসারা জীবন এভাবেই তোমার হাত ধরে ভালোবাসায় ভরিয়ে রাখতে চাই। শুভ বিবাহ বার্ষিকী আমার জান! 🌹💖";
+
+        const NEW_HEARTFELT_LETTER = "শুভ বিবাহবার্ষিকী, প্রিয়। ❤️\n\nভাবলেই অবাক লাগে, সময়গুলো কীভাবে চোখের সামনে দিয়ে চলে গেল! একসাথে চলতে চলতে কবে যে তুমি আমার প্রতিদিনের অভ্যাস আর সবচেয়ে জরুরি মানুষ হয়ে গেলে, খেয়ালই করিনি।\n\nঅনেক সময় হয়তো কাজের চাপে বা ব্যস্ততায় ঠিকমতো সময় দেওয়া হয় না, কিংবা না বুঝেই ছোটখাটো ভুল হয়ে যায়। তবু দিনশেষে তোমার ওই শান্ত মুখটা আর হালকা হাসিটাই আমার সব ক্লান্তি ভুলিয়ে দেয়। তোমার সাথে বসে চা খাওয়া, অকারণে গল্প করা, কিংবা চুপচাপ পাশে থাকা—এই ছোট ছোট মুহূর্তগুলোই আমার সবচেয়ে প্রিয়।\n\nসামনের দিনগুলোতেও চাই আমাদের মাঝে এমনই আন্তরিকতা, বিশ্বাস আর একটুখানি দুষ্টুমি থাকুক। খুব ভালো থেকো, সুস্থ থেকো, আর সব সময় এভাবেই পাশে থেকো।\n\nশুভ বিবাহবার্ষিকী! 💕\n\nইতি,\nতোমারই মানুষ ✨";
+
+        const DEFAULT_DATA = {
+            heroBadge: "✨ আমাদের ভালোবাসার ২.৫ বছর ✨",
+            heroTitle: "শুভ ২য় বিবাহ বার্ষিকী আমার বউ ❤️",
+            q1: {
+                question: "আমাদের প্রথম কবে দেখা হয়েছিল? 📅",
+                options: [
+                    "১৪ই ফেব্রুয়ারি, ২০২৩ 🗓️",
+                    "১০ই মার্চ, ২০২৩ 🌸",
+                    "২৫শে জুলাই, ২০২৩ 🌧️",
+                    "১৮ই নভেম্বর, ২০২৩ 🍂"
+                ],
+                correctIndex: 0
+            },
+            q2: {
+                question: "আমাদের প্রথম কোথায় দেখা হয়েছিল? 📍",
+                options: [
+                    "কফি শপে ☕",
+                    "সবুজ পার্কে 🌳",
+                    "ক্যাম্পাসের গেটে 🎓",
+                    "বিয়ের আসরে 💍"
+                ],
+                correctIndex: 0
+            },
+            q3: {
+                question: "তুমি কি আমাকে আগের চেয়েও অনেক বেশি ভালোবাসো? ❤️",
+                yesText: "হ্যাঁ, অনেক বেশি! 😍💖",
+                noText: "না 😜",
+                noMessages: [
+                    "এটা হতেই পারে না! 🙈",
+                    "আবার ভেবে দেখো জান ❤️",
+                    "না বাটনটা কাজ করবে না 😜",
+                    "হ্যাঁ বাটনেই চাপ দাও বউ 🥰"
+                ]
+            },
+            letterHeading: "💌 তোমার জন্য আমার মনের কথা ❤️",
+            letterBody: NEW_HEARTFELT_LETTER,
+            photos: []
+        };
+
+        let appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        let currentQuizStep = 0;
+        let noDodgeCount = 0;
+        let currentGalleryIndex = 0;
+        let touchStartX = 0;
+
+        /* =====================================================================
+           2. NON-DESTRUCTIVE SMART CONTEXTUAL EMOJI ENGINE
+           ===================================================================== */
+        function hasEmojiAtEnd(str) {
+            if (!str) return false;
+            return /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\s*$/u.test(str.trim());
+        }
+
+        function decorateWithSmartEmoji(text, type, idx) {
+            const clean = (text || "").trim();
+            if (!clean) return clean;
+            if (hasEmojiAtEnd(clean)) return clean;
+
+            if (type === "q1_title") return clean + " 📅";
+            if (type === "q2_title") return clean + " 📍";
+            if (type === "q3_title") return clean + " ❤️";
+
+            if (type === "q1_opt") {
+                const dateEmojis = ["🗓️", "🌸", "🌧️", "🍂"];
+                if (/বৃষ্টি|বর্ষা|জুলাই|আগস্ট|শ্রাবণ/.test(clean)) return clean + " 🌧️";
+                if (/বসন্ত|ফাল্গুন|মার্চ|ফেব্রুয়ারি|ফুল/.test(clean)) return clean + " 🌸";
+                if (/শীত|ডিসেম্বর|জানুয়ারি|নভেম্বর/.test(clean)) return clean + " 🍂";
+                return clean + " " + dateEmojis[idx % dateEmojis.length];
+            }
+
+            if (type === "q2_opt") {
+                const placeEmojis = ["☕", "🌳", "🎓", "💍"];
+                if (/কফি|রেস্টুরেন্ট|ক্যাফে|চা/.test(clean)) return clean + " ☕";
+                if (/পার্ক|বাগান|লেক|নদী|মাঠ/.test(clean)) return clean + " 🌳";
+                if (/ক্যাম্পাস|কলেজ|ভার্সিটি|স্কুল|গেট/.test(clean)) return clean + " 🎓";
+                if (/বিয়ে|বাসা|বাড়ি|মন্দির|মসজিদ/.test(clean)) return clean + " 💍";
+                return clean + " " + placeEmojis[idx % placeEmojis.length];
+            }
+
+            return clean + " 💕";
+        }
+
+        /* =====================================================================
+           3. SAFE STORAGE ENGINE (SYNCHRONOUS BOOT + LOCALSTORAGE + INDEXEDDB)
+           ===================================================================== */
+        function mergeSafely(saved) {
+            if (!saved || typeof saved !== "object") return;
+            if (typeof saved.heroBadge === "string" && saved.heroBadge.trim()) appData.heroBadge = saved.heroBadge;
+            if (typeof saved.heroTitle === "string" && saved.heroTitle.trim()) appData.heroTitle = saved.heroTitle;
+
+            if (saved.q1 && typeof saved.q1 === "object") {
+                if (typeof saved.q1.question === "string" && saved.q1.question.trim()) appData.q1.question = saved.q1.question;
+                if (Array.isArray(saved.q1.options) && saved.q1.options.length === 4) {
+                    appData.q1.options = saved.q1.options.map((o, i) => (typeof o === "string" && o.trim()) ? o : appData.q1.options[i]);
+                }
+                if (typeof saved.q1.correctIndex === "number") appData.q1.correctIndex = saved.q1.correctIndex;
+            }
+
+            if (saved.q2 && typeof saved.q2 === "object") {
+                if (typeof saved.q2.question === "string" && saved.q2.question.trim()) appData.q2.question = saved.q2.question;
+                if (Array.isArray(saved.q2.options) && saved.q2.options.length === 4) {
+                    appData.q2.options = saved.q2.options.map((o, i) => (typeof o === "string" && o.trim()) ? o : appData.q2.options[i]);
+                }
+                if (typeof saved.q2.correctIndex === "number") appData.q2.correctIndex = saved.q2.correctIndex;
+                if (saved.q2.acceptAny === true) appData.q2.acceptAny = true;
+            }
+
+            if (saved.q3 && typeof saved.q3 === "object") {
+                if (typeof saved.q3.question === "string" && saved.q3.question.trim()) appData.q3.question = saved.q3.question;
+                if (typeof saved.q3.yesText === "string" && saved.q3.yesText.trim()) appData.q3.yesText = saved.q3.yesText;
+                if (typeof saved.q3.noText === "string" && saved.q3.noText.trim()) appData.q3.noText = saved.q3.noText;
+                if (Array.isArray(saved.q3.noMessages) && saved.q3.noMessages.length > 0) {
+                    appData.q3.noMessages = saved.q3.noMessages;
+                }
+            }
+
+            if (typeof saved.letterHeading === "string" && saved.letterHeading.trim()) appData.letterHeading = saved.letterHeading;
+            if (typeof saved.letterBody === "string" && saved.letterBody.trim()) {
+                // Upgrade old unmodified default letter seamlessly while preserving any manually written custom letter
+                if (saved.letterBody.trim() === LEGACY_DEFAULT_LETTER.trim()) {
+                    appData.letterBody = NEW_HEARTFELT_LETTER;
+                } else {
+                    appData.letterBody = saved.letterBody;
+                }
+            }
+            if (Array.isArray(saved.photos)) {
+                appData.photos = saved.photos.filter(p => p && typeof p.dataUrl === "string");
+            }
+        }
+
+        function loadFromLocalStorageSync() {
+            try {
+                if (EMBEDDED_CUSTOM_DATA) {
+                    mergeSafely(EMBEDDED_CUSTOM_DATA);
+                }
+                for (let i = 0; i < STORAGE_KEYS.length; i++) {
+                    const raw = window.localStorage.getItem(STORAGE_KEYS[i]);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        mergeSafely(parsed);
+                        break;
+                    }
+                }
+            } catch (err) {
+                console.warn("localStorage read skipped safely:", err);
+            }
+        }
+
+        function saveToStorageAll(dataObj) {
+            try {
+                window.localStorage.setItem(STORAGE_KEYS[0], JSON.stringify(dataObj));
+            } catch (err) {
+                console.warn("localStorage quota/restriction:", err);
+            }
+
+            try {
+                if (!window.indexedDB) return;
+                const req = window.indexedDB.open(IDB_NAME, 1);
+                req.onupgradeneeded = function (e) {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(IDB_STORE)) {
+                        db.createObjectStore(IDB_STORE);
+                    }
+                };
+                req.onsuccess = function (e) {
+                    try {
+                        const db = e.target.result;
+                        const tx = db.transaction(IDB_STORE, "readwrite");
+                        tx.objectStore(IDB_STORE).put(dataObj, IDB_KEY);
+                    } catch (innerErr) {}
+                };
+            } catch (idbErr) {
+                console.warn("IndexedDB save skipped safely:", idbErr);
+            }
+        }
+
+        function loadFromIndexedDBAsync() {
+            try {
+                if (!window.indexedDB) return;
+                const req = window.indexedDB.open(IDB_NAME, 1);
+                req.onupgradeneeded = function (e) {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(IDB_STORE)) {
+                        db.createObjectStore(IDB_STORE);
+                    }
+                };
+                req.onsuccess = function (e) {
+                    try {
+                        const db = e.target.result;
+                        const tx = db.transaction(IDB_STORE, "readonly");
+                        const getReq = tx.objectStore(IDB_STORE).get(IDB_KEY);
+                        getReq.onsuccess = function () {
+                            if (getReq.result) {
+                                mergeSafely(getReq.result);
+                                applyDataToUI();
+                            }
+                        };
+                    } catch (innerErr) {}
+                };
+            } catch (err) {
+                console.warn("IndexedDB read skipped safely:", err);
+            }
+        }
+
+        /* =====================================================================
+           4. UI RENDERING & QUIZ FLOW
+           ===================================================================== */
+        function applyDataToUI() {
+            try {
+                document.title = appData.heroTitle;
+                document.getElementById("displayHeroBadge").textContent = appData.heroBadge;
+                document.getElementById("displayHeroTitle").textContent = appData.heroTitle;
+                document.getElementById("vaultHeroTitle").textContent = appData.heroTitle;
+                document.getElementById("vaultSubBadge").textContent = appData.heroBadge;
+
+                document.getElementById("displayQ3Text").textContent = decorateWithSmartEmoji(appData.q3.question, "q3_title", 0);
+                document.getElementById("yesBtn").textContent = appData.q3.yesText;
+                document.getElementById("noBtn").textContent = appData.q3.noText;
+
+                document.getElementById("displayLetterHeading").textContent = appData.letterHeading;
+                document.getElementById("displayLetterBody").textContent = appData.letterBody;
+
+                if (!document.getElementById("quizScreen").classList.contains("hidden")) {
+                    renderCurrentQuizQuestion();
+                }
+                renderVaultPhotoGallery();
+            } catch (err) {
+                console.error("UI Render error:", err);
+            }
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById("toastNotification");
+            const txt = document.getElementById("toastText");
+            txt.textContent = msg;
+            box.classList.remove("hidden");
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                box.classList.add("hidden");
+            }, 3000);
+        }
+
+        function startQuizFlow() {
+            document.getElementById("welcomeScreen").classList.add("hidden");
+            document.getElementById("quizScreen").classList.remove("hidden");
+            document.getElementById("quizScreen").classList.add("screen-enter");
+            currentQuizStep = 0;
+            renderCurrentQuizQuestion();
+        }
+
+        function renderCurrentQuizQuestion() {
+            const isQ1 = currentQuizStep === 0;
+            const qObj = isQ1 ? appData.q1 : appData.q2;
+            const qType = isQ1 ? "q1" : "q2";
+
+            document.getElementById("quizProgressLabel").textContent = isQ1 ? "প্রশ্ন ১ / ৩" : "প্রশ্ন ২ / ৩";
+            document.getElementById("quizProgressFill").style.width = isQ1 ? "33.33%" : "66.66%";
+            document.getElementById("quizQuestionHeading").textContent = decorateWithSmartEmoji(qObj.question, qType + "_title", 0);
+
+            const feedbackBox = document.getElementById("quizFeedbackBox");
+            feedbackBox.classList.add("hidden");
+
+            const listEl = document.getElementById("quizOptionsList");
+            listEl.innerHTML = "";
+
+            qObj.options.forEach((optText, idx) => {
+                const decoratedText = decorateWithSmartEmoji(optText, qType + "_opt", idx);
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "w-full text-left px-5 py-3.5 rounded-2xl bg-white hover:bg-rose-50 active:scale-98 border-2 border-rose-200 hover:border-rose-400 text-rose-950 font-bold text-base shadow-sm transition-all flex items-center justify-between gap-2 cursor-pointer";
+                btn.innerHTML = `<span>${escapeHtml(decoratedText)}</span><span class="text-rose-400 text-sm">➜</span>`;
+                btn.onclick = () => handleQuizAnswer(idx, btn);
+                listEl.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(selectedIndex, btnEl) {
+            const qObj = currentQuizStep === 0 ? appData.q1 : appData.q2;
+            const feedbackBox = document.getElementById("quizFeedbackBox");
+
+            if (qObj.acceptAny || selectedIndex === qObj.correctIndex) {
+                btnEl.classList.remove("bg-white", "border-rose-200");
+                btnEl.classList.add("bg-emerald-50", "border-emerald-500", "text-emerald-900");
+                feedbackBox.textContent = "একদম সঠিক উত্তর জান! ❤️✨ পরের ধাপে যাচ্ছি...";
+                feedbackBox.className = "mt-4 p-3 rounded-2xl bg-emerald-50 border border-emerald-300 text-center text-emerald-900 font-bold text-sm";
+                feedbackBox.classList.remove("hidden");
+
+                setTimeout(() => {
+                    if (currentQuizStep === 0) {
+                        currentQuizStep = 1;
+                        renderCurrentQuizQuestion();
+                    } else {
+                        document.getElementById("quizScreen").classList.add("hidden");
+                        document.getElementById("runawayScreen").classList.remove("hidden");
+                        document.getElementById("runawayScreen").classList.add("screen-enter");
+                    }
+                }, 850);
+            } else {
+                btnEl.classList.add("bg-rose-100", "border-rose-500");
+                feedbackBox.textContent = "উহু! একটু মনে করে দেখো তো সোনা 😜💕 আবার চেষ্টা করো!";
+                feedbackBox.className = "mt-4 p-3 rounded-2xl bg-amber-50 border border-amber-300 text-center text-amber-950 font-bold text-sm";
+                feedbackBox.classList.remove("hidden");
+            }
+        }
+
+        /* =====================================================================
+           5. PLAYFUL RUNAWAY "না" BUTTON & SURPRISE UNLOCK
+           ===================================================================== */
+        function dodgeNoButton(e) {
+            if (e) e.preventDefault();
+            const arena = document.getElementById("runawayArena");
+            const noBtn = document.getElementById("noBtn");
+            const yesBtn = document.getElementById("yesBtn");
+            const hintBanner = document.getElementById("runawayHintBanner");
+
+            const arenaRect = arena.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            const maxX = Math.max(10, arenaRect.width - btnRect.width - 16);
+            const maxY = Math.max(10, arenaRect.height - btnRect.height - 16);
+
+            const randX = Math.floor(Math.random() * maxX) + 8;
+            const randY = Math.floor(Math.random() * maxY) + 8;
+
+            noBtn.style.position = "absolute";
+            noBtn.style.left = randX + "px";
+            noBtn.style.top = randY + "px";
+
+            const msgs = appData.q3.noMessages || DEFAULT_DATA.q3.noMessages;
+            hintBanner.textContent = msgs[noDodgeCount % msgs.length];
+            noDodgeCount++;
+
+            const scale = Math.min(1.38, 1 + noDodgeCount * 0.06);
+            yesBtn.style.transform = `scale(${scale})`;
+        }
+
+        function unlockSurpriseVault() {
+            document.getElementById("runawayScreen").classList.add("hidden");
+            document.getElementById("vaultScreen").classList.remove("hidden");
+            renderVaultPhotoGallery();
+            burstHeartConfetti();
+        }
+
+        function burstHeartConfetti() {
+            const icons = ["❤️", "💖", "🌹", "✨", "💍", "💕", "🎉"];
+            for (let i = 0; i < 36; i++) {
+                const el = document.createElement("span");
+                el.className = "confetti-piece text-xl sm:text-2xl";
+                el.textContent = icons[i % icons.length];
+                el.style.left = (window.innerWidth * 0.5) + "px";
+                el.style.top = (window.innerHeight * 0.45) + "px";
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 90 + Math.random() * 240;
+                el.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+                el.style.setProperty("--dy", (Math.sin(angle) * dist - 60) + "px");
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 2500);
+            }
+        }
+
+        /* =====================================================================
+           6. FULL-IMAGE POLAROID GALLERY & LIGHTBOX (ZERO CROPPING)
+           ===================================================================== */
+        function renderVaultPhotoGallery() {
+            const card = document.getElementById("vaultPhotoGalleryCard");
+            const photos = appData.photos || [];
+            if (!photos.length) {
+                card.classList.add("hidden");
+                return;
+            }
+            card.classList.remove("hidden");
+            if (currentGalleryIndex >= photos.length) currentGalleryIndex = 0;
+
+            const active = photos[currentGalleryIndex];
+            document.getElementById("galleryActiveImage").src = active.dataUrl;
+            document.getElementById("galleryActiveBackdrop").style.backgroundImage = `url("${active.dataUrl}")`;
+            document.getElementById("galleryActiveCaption").textContent = (active.caption && active.caption.trim())
+                ? active.caption
+                : "আমাদের ভালোবাসার সুন্দর মুহূর্ত 💕";
+            document.getElementById("galleryCounterBadge").textContent = `${toBnDigits(currentGalleryIndex + 1)} / ${toBnDigits(photos.length)}`;
+
+            const dots = document.getElementById("galleryDotsContainer");
+            const strip = document.getElementById("galleryThumbnailStrip");
+            dots.innerHTML = "";
+            strip.innerHTML = "";
+
+            photos.forEach((p, idx) => {
+                const dot = document.createElement("button");
+                dot.type = "button";
+                dot.className = idx === currentGalleryIndex
+                    ? "w-3 h-3 rounded-full bg-rose-600 transition-all cursor-pointer"
+                    : "w-2.5 h-2.5 rounded-full bg-rose-200 hover:bg-rose-400 transition-all cursor-pointer";
+                dot.onclick = () => {
+                    currentGalleryIndex = idx;
+                    renderVaultPhotoGallery();
+                };
+                dots.appendChild(dot);
+
+                const thumb = document.createElement("img");
+                thumb.src = p.dataUrl;
+                thumb.alt = "থাম্বনেইল";
+                thumb.className = idx === currentGalleryIndex
+                    ? "w-14 h-14 object-contain bg-rose-950 rounded-xl border-2 border-rose-600 shrink-0 cursor-pointer"
+                    : "w-14 h-14 object-contain bg-rose-950 rounded-xl border border-rose-200 opacity-70 hover:opacity-100 shrink-0 cursor-pointer";
+                thumb.onclick = () => {
+                    currentGalleryIndex = idx;
+                    renderVaultPhotoGallery();
+                };
+                strip.appendChild(thumb);
+            });
+        }
+
+        function prevGalleryPhoto(updateLightbox) {
+            const photos = appData.photos || [];
+            if (!photos.length) return;
+            currentGalleryIndex = (currentGalleryIndex - 1 + photos.length) % photos.length;
+            renderVaultPhotoGallery();
+            if (updateLightbox) syncLightboxContent();
+        }
+
+        function nextGalleryPhoto(updateLightbox) {
+            const photos = appData.photos || [];
+            if (!photos.length) return;
+            currentGalleryIndex = (currentGalleryIndex + 1) % photos.length;
+            renderVaultPhotoGallery();
+            if (updateLightbox) syncLightboxContent();
+        }
+
+        function openPhotoLightbox() {
+            const photos = appData.photos || [];
+            if (!photos.length) return;
+            syncLightboxContent();
+            document.getElementById("photoLightbox").classList.remove("hidden");
+        }
+
+        function syncLightboxContent() {
+            const active = appData.photos[currentGalleryIndex];
+            if (!active) return;
+            document.getElementById("lightboxImage").src = active.dataUrl;
+            document.getElementById("lightboxCaption").textContent = (active.caption && active.caption.trim())
+                ? active.caption
+                : "আমাদের ভালোবাসার সুন্দর মুহূর্ত 💕";
+        }
+
+        function closePhotoLightbox(e) {
+            if (e && e.target !== e.currentTarget) return;
+            document.getElementById("photoLightbox").classList.add("hidden");
+        }
+
+        /* =====================================================================
+           7. SETTINGS MODAL, SMART EMOJI HELPER, PHOTO COMPRESSION & DOWNLOAD
+           ===================================================================== */
+        function openSettings() {
+            document.getElementById("editHeroBadge").value = appData.heroBadge;
+            document.getElementById("editHeroTitle").value = appData.heroTitle;
+
+            document.getElementById("editQ1Text").value = appData.q1.question;
+            appData.q1.options.forEach((opt, idx) => {
+                document.getElementById("editQ1Opt" + idx).value = opt;
+            });
+            const q1Radios = document.getElementsByName("q1Correct");
+            if (q1Radios[appData.q1.correctIndex]) q1Radios[appData.q1.correctIndex].checked = true;
+
+            document.getElementById("editQ2Text").value = appData.q2.question;
+            appData.q2.options.forEach((opt, idx) => {
+                document.getElementById("editQ2Opt" + idx).value = opt;
+            });
+            const q2Radios = document.getElementsByName("q2Correct");
+            if (q2Radios[appData.q2.correctIndex]) q2Radios[appData.q2.correctIndex].checked = true;
+
+            document.getElementById("editQ3Text").value = appData.q3.question;
+            document.getElementById("editYesText").value = appData.q3.yesText;
+            document.getElementById("editNoText").value = appData.q3.noText;
+            document.getElementById("editNoMessages").value = (appData.q3.noMessages || []).join(", ");
+
+            document.getElementById("editLetterHeading").value = appData.letterHeading;
+            document.getElementById("editLetterBody").value = appData.letterBody;
+
+            renderSettingsPhotoList();
+            document.getElementById("settingsModal").classList.remove("hidden");
+        }
+
+        function closeSettingsModal() {
+            document.getElementById("settingsModal").classList.add("hidden");
+        }
+
+        function applySmartEmojisToInputs() {
+            const q1Input = document.getElementById("editQ1Text");
+            q1Input.value = decorateWithSmartEmoji(q1Input.value, "q1_title", 0);
+            for (let i = 0; i < 4; i++) {
+                const el = document.getElementById("editQ1Opt" + i);
+                el.value = decorateWithSmartEmoji(el.value, "q1_opt", i);
+            }
+
+            const q2Input = document.getElementById("editQ2Text");
+            q2Input.value = decorateWithSmartEmoji(q2Input.value, "q2_title", 0);
+            for (let i = 0; i < 4; i++) {
+                const el = document.getElementById("editQ2Opt" + i);
+                el.value = decorateWithSmartEmoji(el.value, "q2_opt", i);
+            }
+
+            const q3Input = document.getElementById("editQ3Text");
+            q3Input.value = decorateWithSmartEmoji(q3Input.value, "q3_title", 0);
+
+            showToast("আপনার লেখা না কেটে পাশে প্রাসঙ্গিক ইমোজি বসানো হয়েছে! ✨");
+        }
+
+        function applyNewHeartfeltLetter() {
+            const bodyInput = document.getElementById("editLetterBody");
+            if (bodyInput) {
+                bodyInput.value = NEW_HEARTFELT_LETTER;
+            }
+            appData.letterBody = NEW_HEARTFELT_LETTER;
+            showToast("নতুন চিঠিটি প্রেমপত্রে বসানো হয়েছে! সেভ বাটনে চাপুন 💌");
+        }
+
+        function compressImageFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function (ev) {
+                    const img = new Image();
+                    img.onload = function () {
+                        const maxDim = 900;
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w > h) {
+                                h = Math.round((h * maxDim) / w);
+                                w = maxDim;
+                            } else {
+                                w = Math.round((w * maxDim) / h);
+                                h = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement("canvas");
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL("image/jpeg", 0.8));
+                    };
+                    img.onerror = reject;
+                    img.src = ev.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handlePhotoFilesSelected(event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+
+            const statusEl = document.getElementById("photoProcessingStatus");
+            statusEl.classList.remove("hidden");
+
+            try {
+                for (let i = 0; i < files.length; i++) {
+                    const compressedUrl = await compressImageFile(files[i]);
+                    appData.photos.push({
+                        dataUrl: compressedUrl,
+                        caption: "আমাদের প্রিয় মুহূর্ত ❤️"
+                    });
+                }
+                renderSettingsPhotoList();
+                renderVaultPhotoGallery();
+                showToast(`${toBnDigits(files.length)}টি ছবি যুক্ত হয়েছে! সেভ বাটনে চাপুন 📸`);
+            } catch (err) {
+                showToast("ছবি প্রসেস করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।");
+            } finally {
+                statusEl.classList.add("hidden");
+                event.target.value = "";
+            }
+        }
+
+        function renderSettingsPhotoList() {
+            const listEl = document.getElementById("settingsPhotoList");
+            const countBadge = document.getElementById("settingsPhotoCountBadge");
+            const photos = appData.photos || [];
+            countBadge.textContent = `${toBnDigits(photos.length)}টি ছবি`;
+            listEl.innerHTML = "";
+
+            photos.forEach((photo, idx) => {
+                const row = document.createElement("div");
+                row.className = "flex items-center gap-3 p-2.5 rounded-2xl bg-white border border-amber-200 shadow-sm";
+                row.innerHTML = `
+                    <img src="${photo.dataUrl}" alt="প্রিভিউ" class="w-16 h-16 object-contain bg-rose-950 rounded-xl border border-rose-200 shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <label class="block text-[11px] font-bold text-rose-800 mb-1">ছবির ক্যাপশন:</label>
+                        <input type="text" value="${escapeHtml(photo.caption || "")}"
+                            oninput="appData.photos[${idx}].caption = this.value"
+                            class="w-full px-2.5 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-xs font-medium text-rose-950">
+                    </div>
+                    <button type="button" onclick="deletePhotoAtIndex(${idx})" aria-label="ছবি মুছুন"
+                        class="w-9 h-9 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-sm flex items-center justify-center shrink-0 cursor-pointer">
+                        🗑️
+                    </button>
+                `;
+                listEl.appendChild(row);
+            });
+        }
+
+        function deletePhotoAtIndex(idx) {
+            appData.photos.splice(idx, 1);
+            renderSettingsPhotoList();
+            renderVaultPhotoGallery();
+        }
+
+        function collectFormValuesIntoAppData() {
+            const badge = document.getElementById("editHeroBadge").value.trim();
+            const title = document.getElementById("editHeroTitle").value.trim();
+            if (badge) appData.heroBadge = badge;
+            if (title) appData.heroTitle = title;
+
+            const q1Txt = document.getElementById("editQ1Text").value.trim();
+            if (q1Txt) appData.q1.question = q1Txt;
+            for (let i = 0; i < 4; i++) {
+                const val = document.getElementById("editQ1Opt" + i).value.trim();
+                if (val) appData.q1.options[i] = val;
+            }
+            const q1Checked = document.querySelector('input[name="q1Correct"]:checked');
+            if (q1Checked) appData.q1.correctIndex = parseInt(q1Checked.value, 10);
+
+            const q2Txt = document.getElementById("editQ2Text").value.trim();
+            if (q2Txt) appData.q2.question = q2Txt;
+            for (let i = 0; i < 4; i++) {
+                const val = document.getElementById("editQ2Opt" + i).value.trim();
+                if (val) appData.q2.options[i] = val;
+            }
+            const q2Checked = document.querySelector('input[name="q2Correct"]:checked');
+            if (q2Checked) appData.q2.correctIndex = parseInt(q2Checked.value, 10);
+
+            const q3Txt = document.getElementById("editQ3Text").value.trim();
+            const yesTxt = document.getElementById("editYesText").value.trim();
+            const noTxt = document.getElementById("editNoText").value.trim();
+            const noMsgsRaw = document.getElementById("editNoMessages").value.trim();
+            if (q3Txt) appData.q3.question = q3Txt;
+            if (yesTxt) appData.q3.yesText = yesTxt;
+            if (noTxt) appData.q3.noText = noTxt;
+            if (noMsgsRaw) {
+                appData.q3.noMessages = noMsgsRaw.split(",").map(s => s.trim()).filter(Boolean);
+            }
+
+            const lHead = document.getElementById("editLetterHeading").value.trim();
+            const lBody = document.getElementById("editLetterBody").value;
+            if (lHead) appData.letterHeading = lHead;
+            if (lBody && lBody.trim()) appData.letterBody = lBody;
+        }
+
+        function saveAllCustomization() {
+            collectFormValuesIntoAppData();
+            saveToStorageAll(appData);
+            applyDataToUI();
+            closeSettingsModal();
+            showToast("সব প্রশ্ন, ইমোজি ও ছবি ফোনের স্টোরেজে সেভ হয়েছে! 💾✨");
+        }
+
+        function buildStandaloneHtmlString() {
+            const fullDocHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const serializedData = JSON.stringify(appData).replace(/<\/script/gi, "<\\/script");
+            return fullDocHtml.replace(
+                /window\.__EMBEDDED_DATA__\s*=\s*[\s\S]*?;/,
+                `window.__EMBEDDED_DATA__ = ${serializedData};`
+            );
+        }
+
+        function triggerStandaloneDownload(filename) {
+            try {
+                const updatedHtml = buildStandaloneHtmlString();
+                const blob = new Blob([updatedHtml], { type: "text/html;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = filename || "anniversary_surprise_for_you.html";
+                document.body.appendChild(a);
+                a.click();
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, 600);
+                return updatedHtml;
+            } catch (err) {
+                console.warn("Download fallback error:", err);
+                return null;
+            }
+        }
+
+        function downloadCustomizedHtml() {
+            if (!document.getElementById("settingsModal").classList.contains("hidden")) {
+                collectFormValuesIntoAppData();
+            }
+            saveToStorageAll(appData);
+            applyDataToUI();
+
+            const result = triggerStandaloneDownload("anniversary_surprise.html");
+            if (result) {
+                showToast("ফোনের Downloads ফোল্ডারে ফাইল সেভ হচ্ছে! 📥❤️");
+            } else {
+                showToast("ফাইল ডাউনলোডে সমস্যা হয়েছে, স্টোরেজে সেভ করা হয়েছে।");
+            }
+        }
+
+        /* =====================================================================
+           7B. SMART SELF-CONTAINED SHARE ENGINE (WEB SHARE API + FALLBACK MODAL)
+           ===================================================================== */
+        function showExportData() {
+            try {
+                if (!document.getElementById("settingsModal").classList.contains("hidden")) {
+                    collectFormValuesIntoAppData();
+                }
+            } catch (e) {}
+            const copy = JSON.parse(JSON.stringify(appData));
+            const photoCount = Array.isArray(copy.photos) ? copy.photos.length : 0;
+            delete copy.photos;
+            const txt = JSON.stringify(copy, null, 1);
+            const box = document.getElementById("exportBox");
+            box.value = txt;
+            box.classList.remove("hidden");
+            box.focus();
+            box.select();
+            try {
+                navigator.clipboard.writeText(txt).then(function () {
+                    showToast("কপি হয়েছে ✅ (ছবি " + photoCount + "টা বাদ)");
+                }).catch(function () {
+                    showToast("লেখাটা সিলেক্ট আছে, মানুয়ালি কপি করুন");
+                });
+            } catch (e) {
+                showToast("লেখাটা সিলেক্ট আছে, মানুয়ালি কপি করুন");
+            }
+        }
+
+        async function shareSurprise() {
+            if (!document.getElementById("settingsModal").classList.contains("hidden")) {
+                collectFormValuesIntoAppData();
+            }
+            saveToStorageAll(appData);
+            applyDataToUI();
+
+            const standaloneHtml = buildStandaloneHtmlString();
+            const fileName = "anniversary_surprise_for_you.html";
+            const shareTitle = appData.heroTitle || "শুভ ২য় বিবাহ বার্ষিকী আমার বউ ❤️";
+            const shareText = `${shareTitle}\nতোমার জন্য ভালোবাসায় ভরা একটি ছোট্ট সারপ্রাইজ বানিয়েছি! ফাইলটি ওপেন করে দেখো জান 💕🎁`;
+
+            try {
+                const htmlBlob = new Blob([standaloneHtml], { type: "text/html" });
+                const shareFile = new File([htmlBlob], fileName, { type: "text/html" });
+
+                if (navigator.share && navigator.canShare && navigator.canShare({ files: [shareFile] })) {
+                    await navigator.share({
+                        title: shareTitle,
+                        text: shareText,
+                        files: [shareFile]
+                    });
+                    showToast("সারপ্রাইজটি সফলভাবে শেয়ার করা হয়েছে! ❤️🎉");
+                    return;
+                }
+            } catch (err) {
+                if (err && err.name === "AbortError") {
+                    return;
+                }
+                console.warn("Web Share API file sharing unavailable, opening fallback:", err);
+            }
+
+            // Fallback: Auto-download offline HTML file & open helpful Bengali modal
+            triggerStandaloneDownload(fileName);
+            document.getElementById("shareFallbackModal").classList.remove("hidden");
+        }
+
+        function closeShareFallbackModal(e) {
+            if (e && e.target !== e.currentTarget) return;
+            document.getElementById("shareFallbackModal").classList.add("hidden");
+        }
+
+        function copyShareInvitationText() {
+            const shareTitle = appData.heroTitle || "শুভ ২য় বিবাহ বার্ষিকী আমার বউ ❤️";
+            const msg = `${shareTitle}\n\nতোমার জন্য ভালোবাসায় ভরা একটি ছোট্ট সারপ্রাইজ বানিয়েছি! 💕🎁\nসাথে পাঠানো "anniversary_surprise_for_you.html" ফাইলটিতে ট্যাপ করে Chrome বা Safari ব্রাউজারে ওপেন করো জান ❤️`;
+
+            try {
+                const tempArea = document.createElement("textarea");
+                tempArea.value = msg;
+                tempArea.style.position = "fixed";
+                tempArea.style.left = "-9999px";
+                document.body.appendChild(tempArea);
+                tempArea.select();
+                tempArea.setSelectionRange(0, 99999);
+                document.execCommand("copy");
+                document.body.removeChild(tempArea);
+                showToast("ভালোবাসার মেসেজটি কপি হয়েছে! 📋❤️");
+            } catch (err) {
+                showToast("মেসেজ কপি করা যায়নি, আবার চেষ্টা করুন।");
+            }
+        }
+
+        function openWhatsAppHelper() {
+            const shareTitle = appData.heroTitle || "শুভ ২য় বিবাহ বার্ষিকী আমার বউ ❤️";
+            const msg = `${shareTitle}\nতোমার জন্য একটা স্পেশাল সারপ্রাইজ বানিয়েছি! নিচের ফাইলটা ওপেন করে দেখো জান 💕🎁`;
+            const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+        }
+
+        /* =====================================================================
+           8. HELPERS, SWIPE GESTURES & AMBIENT FLOATING HEARTS
+           ===================================================================== */
+        function toBnDigits(num) {
+            const bn = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+            return String(num).replace(/\d/g, d => bn[d]);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function spawnAmbientHeart() {
+            const layer = document.getElementById("floatingHeartsLayer");
+            if (!layer || layer.childElementCount > 14) return;
+            const hearts = ["❤️", "💕", "💖", "🌸", "💗"];
+            const el = document.createElement("span");
+            el.className = "bg-heart";
+            el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            el.style.left = Math.random() * 94 + "vw";
+            el.style.fontSize = (14 + Math.random() * 14) + "px";
+            const dur = 7 + Math.random() * 6;
+            el.style.animationDuration = dur + "s";
+            layer.appendChild(el);
+            setTimeout(() => el.remove(), dur * 1000);
+        }
+
+        /* =====================================================================
+           9. INSTANT SYNCHRONOUS BOOT
+           ===================================================================== */
+        loadFromLocalStorageSync();
+        applyDataToUI();
+        loadFromIndexedDBAsync();
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const noBtn = document.getElementById("noBtn");
+            if (noBtn) {
+                noBtn.addEventListener("mouseenter", dodgeNoButton);
+                noBtn.addEventListener("touchstart", dodgeNoButton, { passive: false });
+                noBtn.addEventListener("click", dodgeNoButton);
+            }
+
+            const touchArea = document.getElementById("galleryTouchArea");
+            if (touchArea) {
+                touchArea.addEventListener("touchstart", (e) => {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+                touchArea.addEventListener("touchend", (e) => {
+                    const diff = e.changedTouches[0].screenX - touchStartX;
+                    if (Math.abs(diff) > 40) {
+                        if (diff < 0) nextGalleryPhoto();
+                        else prevGalleryPhoto();
+                    }
+                }, { passive: true });
+            }
+
+            setInterval(spawnAmbientHeart, 1300);
+        });
+    </script>
+<script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("sw.js").catch(function () {});
+            });
+        }
+    </script>
+</body>
+</html>

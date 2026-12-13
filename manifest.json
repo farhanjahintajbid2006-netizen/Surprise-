@@ -1,0 +1,17 @@
+{
+  "name": "শুভ ২য় বিবাহ বার্ষিকী ❤️",
+  "short_name": "সারপ্রাইজ",
+  "description": "বউয়ের জন্য ভালোবাসার সারপ্রাইজ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff1f2",
+  "theme_color": "#be123c",
+  "lang": "bn",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
